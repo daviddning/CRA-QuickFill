@@ -9,16 +9,16 @@ A Chrome extension that helps you fill out the Canada Revenue Agency's Payroll D
 
 ## 🎬 Demo
 
-[Add a GIF or screenshot here showing the extension in action]
+![Recording2026-02-28222656-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a528346f-36ae-416c-86b3-16993a4a7030)
+
 
 ## Features
 
-- ✅ One-time setup form for your tax information
-- ✅ Floating "Fill This Page" button on CRA calculator pages
-- ✅ Smart field detection and autofill
-- ✅ Step-by-step page filling
-- ✅ Data stored locally (never sent anywhere)
-- ✅ Beautiful, modern UI
+- Floating "Fill This Page" button on CRA calculator pages
+- Smart field detection and autofill
+- Step-by-step page filling
+- Data stored locally (never sent anywhere)
+- Beautiful, modern UI
 
 ## Installation
 
@@ -33,7 +33,6 @@ A Chrome extension that helps you fill out the Canada Revenue Agency's Payroll D
 
 1. Click the extension icon in your toolbar (🍁)
 2. Fill out the setup form with your tax information:
-   - Calculation type (Salary, Commission, or Pension)
    - Province of employment
    - Pay period frequency
    - Gross income per pay period
@@ -51,9 +50,7 @@ A Chrome extension that helps you fill out the Canada Revenue Agency's Payroll D
 
 ## Supported Calculation Types
 
-- ✅ Salary calculations
-- ✅ Commission calculations
-- ✅ Pension calculations
+- Salary calculations
 
 ## Privacy & Security
 
@@ -99,6 +96,8 @@ cra-autofiller/
 │   └── popup.js          # Setup form logic
 ├── styles/
 │   └── content.css       # Floating button styles
+├── .gitignore            # gitignore file
+├── LICENSE               # MIT license
 ├── manifest.json         # Extension configuration
 └── README.md             # This file
 ```
