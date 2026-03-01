@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRA Calculator Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 400px;
+      min-height: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+    
+    .container {
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 25px;
+    }
+    
+    .header h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    .status.ready {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status.not-ready {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .status-icon {
+      font-size: 18px;
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    
+    .button-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .button-secondary {
+      background: #f5f5f5;
+      color: #555;
+      margin-top: 8px;
+    }
+    
+    .button-secondary:hover {
+      background: #e0e0e0;
+    }
+    
+    .divider {
+      height: 1px;
+      background: #e0e0e0;
+      margin: 20px 0;
+    }
+    
+    .info-text {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .tab-button {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .tab-button.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: transparent;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    #setupForm {
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    
+    #setupForm::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    #setupForm::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+    
+    #setupForm::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 3px;
+    }
+    
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🍁 CRA Assistant</h1>
+      <p>Your Payroll Calculator Helper</p>
+    </div>
+    
+    <div class="card">
+      <div id="statusDisplay" class="status not-ready">
+        <span class="status-icon">⚙️</span>
+        <span>Setup required - fill out your information below</span>
+      </div>
+      
+      <div class="tab-buttons">
+        <button class="tab-button active" onclick="switchTab('setup')">Setup</button>
+      </div>
+      
+      <div id="setupTab" class="tab-content active">
+        <form id="setupForm">
+          <div class="form-group">
+            <label for="province">Province of Employment *</label>
+            <select id="province" required>
+              <option value="">Select province...</option>
+              <option value="AB">Alberta</option>
+              <option value="BC">British Columbia</option>
+              <option value="MB">Manitoba</option>
+              <option value="NB">New Brunswick</option>
+              <option value="NL">Newfoundland and Labrador</option>
+              <option value="NT">Northwest Territories</option>
+              <option value="NS">Nova Scotia</option>
+              <option value="NU">Nunavut</option>
+              <option value="ON">Ontario</option>
+              <option value="PE">Prince Edward Island</option>
+              <option value="QC">Quebec</option>
+              <option value="SK">Saskatchewan</option>
+              <option value="YT">Yukon</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="payPeriod">Pay Period *</label>
+            <select id="payPeriod" required>
+              <option value="">Select pay period...</option>
+              <option value="daily">Daily (240 pay periods)</option>
+              <option value="weekly">Weekly (52 pay periods)</option>
+              <option value="biweekly">Bi-weekly (26 pay periods)</option>
+              <option value="semimonthly">Semi-monthly (24 pay periods)</option>
+              <option value="monthly">Monthly (12 pay periods)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="grossIncome">Gross Income per Pay Period *</label>
+            <input type="number" id="grossIncome" placeholder="e.g., 3000.00" step="0.01" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="federalClaimCode">Federal TD1 Claim Code</label>
+            <select id="federalClaimCode">
+              <option value="1">1 - Basic personal amount</option>
+              <option value="custom">Custom amount (enter below)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="federalClaimAmount">Federal Claim Amount (if custom)</label>
+            <input type="number" id="federalClaimAmount" placeholder="e.g., 15705" step="0.01">
+          </div>
+          
+          <button type="submit" class="button button-primary">💾 Save Information</button>
+          <div id="successMessage" class="success-message">✓ Saved successfully!</div>
+        </form>
+        
+        <div class="divider"></div>
+        
+        <button id="clearBtn" type="button" class="button button-secondary">
+          🗑️ Clear Saved Data
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../scripts/popup.js"></script>
+</body>
+</html>

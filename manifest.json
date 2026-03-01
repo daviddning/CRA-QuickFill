@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "CRA Payroll Calculator Assistant",
+  "version": "1.0.0",
+  "description": "Autofill assistant for CRA Payroll Deductions Online Calculator",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.canada.ca/*",
+    "https://apps.cra-arc.gc.ca/*"
+  ],
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html*",
+        "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/*",
+        "https://apps.cra-arc.gc.ca/ebci/odhp/welcome*",
+        "https://apps.cra-arc.gc.ca/ebci/odhp/*"
+      ],
+      "js": ["scripts/content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
